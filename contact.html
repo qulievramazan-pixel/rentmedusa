@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Əlaqə - Rent Medusa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>RENT MEDUSA</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">Ana Səhifə</a>
+                    <a href="catalog.html">Kataloq</a>
+                    <a href="about.html">Haqqımızda</a>
+                    <a href="contact.html" class="active">Əlaqə</a>
+                    <div class="auth-buttons">
+                        <button class="btn-auth" id="loginBtn">Daxil ol</button>
+                        <button class="btn-auth btn-register" id="registerBtn">Qeydiyyat</button>
+                    </div>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Bizimlə Əlaqə</h1>
+        <p>Suallarınız üçün buradayıq</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-layout">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2>Əlaqə Məlumatları</h2>
+                    <p>Sizə yardım etməkdən məmnun olarıq. Bizimlə aşağıdakı üsullarla əlaqə saxlaya bilərsiniz:</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Ünvan</h4>
+                            <p>28 Mall, Bakı, Azərbaycan</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telefon</h4>
+                            <p>+994 XX XXX XX XX</p>
+                            <p>+994 XX XXX XX XX</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>E-poçt</h4>
+                            <p>qulievramazan@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>İş Saatları</h4>
+                            <p>Bazar ertəsi - Şənbə: 10:00 - 20:00</p>
+                            <p>Bazar: 12:00 - 18:00</p>
+                        </div>
+                    </div>
+
+                    <div class="social-contact">
+                        <h4>Sosial Media</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Mesaj Göndərin</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Ad və Soyad *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>E-poçt *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="tel" id="contactPhone">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mövzu</label>
+                            <select id="contactSubject">
+                                <option value="general">Ümumi Sual</option>
+                                <option value="booking">Rezervasiya</option>
+                                <option value="complaint">Şikayət</option>
+                                <option value="suggestion">Təklif</option>
+                                <option value="other">Digər</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mesajınız *</label>
+                            <textarea id="contactMessage" rows="6" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-large">
+                            <i class="fas fa-paper-plane"></i> Mesajı Göndər
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Lokasiyamız</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3039.4515873058494!2d49.8329!3d40.3774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDIyJzM4LjYiTiA0OcKwNDknNTguNCJF!5e0!3m2!1sen!2saz!4v1234567890" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-gem"></i>
+                        <span>RENT MEDUSA</span>
+                    </div>
+                    <p>Bakının ən prestijli qadın geyimi kirayə platforması</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="catalog.html">Kataloq</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +994 XX XXX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> qulievramazan@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bakı, Azərbaycan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rent Medusa. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="contactSuccessModal">
+        <div class="modal-content modal-success">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Mesajınız Göndərildi!</h2>
+            <p>Qısa müddət ərzində sizinlə əlaqə saxlanılacaq.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('contactSuccessModal').style.display='none'">Bağla</button>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" id="chatHeader">
+            <div class="chat-header-info">
+                <i class="fas fa-robot"></i>
+                <span>AI Köməkçi</span>
+            </div>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot-message">
+                <div class="message-content">
+                    Sizə kömək edə bilərəm! 👗✨
+                </div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Mesajınızı yazın...">
+            <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="auth-container">
+                <div class="auth-form" id="loginForm">
+                    <h2>Daxil Ol</h2>
+                    <form id="loginFormSubmit">
+                        <div class="form-group">
+                            <input type="email" id="loginEmail" placeholder="E-poçt" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="loginPassword" placeholder="Şifrə" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Daxil Ol</button>
+                    </form>
+                    <p class="auth-switch">Hesabınız yoxdur? <a href="#" id="showRegister">Qeydiyyatdan keçin</a></p>
+                </div>
+                <div class="auth-form hidden" id="registerForm">
+                    <h2>Qeydiyyat</h2>
+                    <form id="registerFormSubmit">
+                        <div class="form-group">
+                            <input type="text" id="regName" placeholder="Ad və Soyad" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="regEmail" placeholder="E-poçt" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="regPhone" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="regPassword" placeholder="Şifrə" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Qeydiyyatdan Keç</button>
+                    </form>
+                    <p class="auth-switch">Artıq hesabınız var? <a href="#" id="showLogin">Daxil olun</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

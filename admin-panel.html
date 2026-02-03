@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Rent Medusa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <div class="admin-panel">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-gem"></i>
+                <span>RENT MEDUSA</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="#dashboard" class="admin-nav-item active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>İdarə Paneli</span>
+                </a>
+                <a href="#products" class="admin-nav-item" data-section="products">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Məhsullar</span>
+                </a>
+                <a href="#bookings" class="admin-nav-item" data-section="bookings">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Rezervasiyalar</span>
+                </a>
+                <a href="#chats" class="admin-nav-item" data-section="chats">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="#messages" class="admin-nav-item" data-section="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Mesajlar</span>
+                </a>
+                <a href="#users" class="admin-nav-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>İstifadəçilər</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="index.html" class="btn btn-secondary btn-block">
+                    <i class="fas fa-globe"></i> Əsas Səhifəyə
+                </a>
+                <button id="adminLogout" class="btn btn-outline btn-block">
+                    <i class="fas fa-sign-out-alt"></i> Çıxış
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <h1 id="pageTitle">İdarə Paneli</h1>
+                <div class="admin-user">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Məhsullar</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Rezervasiyalar</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>İstifadəçilər</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">0 AZN</h3>
+                            <p>Gəlir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Son Rezervasiyalar</h3>
+                        <div id="recentBookings">
+                            <!-- Recent bookings will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Son Mesajlar</h3>
+                        <div id="recentMessages">
+                            <!-- Recent messages will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="admin-section">
+                <div class="section-header">
+                    <h2>Məhsul İdarəetməsi</h2>
+                    <button class="btn btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Yeni Məhsul
+                    </button>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Şəkil</th>
+                                <th>Adı</th>
+                                <th>Kateqoriya</th>
+                                <th>Qiymət</th>
+                                <th>Status</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="admin-section">
+                <div class="section-header">
+                    <h2>Rezervasiya İdarəetməsi</h2>
+                    <div class="filter-buttons">
+                        <button class="btn btn-sm active" data-status="all">Hamısı</button>
+                        <button class="btn btn-sm" data-status="Yeni">Yeni</button>
+                        <button class="btn btn-sm" data-status="Təsdiqləndi">Təsdiqləndi</button>
+                        <button class="btn btn-sm" data-status="Ləğv edildi">Ləğv edildi</button>
+                    </div>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Müştəri</th>
+                                <th>Məhsul</th>
+                                <th>Tarix</th>
+                                <th>Məbləğ</th>
+                                <th>Status</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTable">
+                            <!-- Bookings will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Chats Section -->
+            <section id="chats" class="admin-section">
+                <div class="chat-admin-layout">
+                    <div class="chat-list">
+                        <h3>Danışıqlar</h3>
+                        <div id="adminChatList">
+                            <!-- Chat conversations will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="chat-detail">
+                        <div class="chat-detail-header">
+                            <h3 id="activeChatUser">Chat Seçin</h3>
+                        </div>
+                        <div class="chat-detail-messages" id="adminChatMessages">
+                            <p class="text-center text-muted">Danışıq seçin</p>
+                        </div>
+                        <div class="chat-detail-input">
+                            <input type="text" id="adminChatInput" placeholder="Cavab yazın...">
+                            <button id="adminChatSend"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages" class="admin-section">
+                <div class="section-header">
+                    <h2>Əlaqə Mesajları</h2>
+                </div>
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="admin-section">
+                <div class="section-header">
+                    <h2>İstifadəçi İdarəetməsi</h2>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>E-poçt</th>
+                                <th>Telefon</th>
+                                <th>Qeydiyyat Tarixi</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="document.getElementById('productModal').style.display='none'">&times;</button>
+            <h2 id="productModalTitle">Yeni Məhsul</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Məhsul Adı *</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kateqoriya *</label>
+                        <select id="productCategory" required>
+                            <option value="evening">Axşam Geyimləri</option>
+                            <option value="cocktail">Kokteyl Geyimləri</option>
+                            <option value="wedding">Toy Geyimləri</option>
+                            <option value="prom">Balo Geyimləri</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Qiymət (günlük) *</label>
+                        <input type="number" id="productPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Brend</label>
+                        <input type="text" id="productBrand">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Təsvir</label>
+                    <textarea id="productDescription" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Şəkil URL</label>
+                    <input type="url" id="productImage" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Ölçülər (vergüllə ayırın)</label>
+                    <input type="text" id="productSizes" placeholder="XS, S, M, L, XL" value="XS, S, M, L, XL">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Yadda Saxla</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

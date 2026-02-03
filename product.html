@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Məhsul - Rent Medusa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>RENT MEDUSA</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">Ana Səhifə</a>
+                    <a href="catalog.html">Kataloq</a>
+                    <a href="about.html">Haqqımızda</a>
+                    <a href="contact.html">Əlaqə</a>
+                    <div class="auth-buttons">
+                        <button class="btn-auth" id="loginBtn">Daxil ol</button>
+                        <button class="btn-auth btn-register" id="registerBtn">Qeydiyyat</button>
+                    </div>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <a href="catalog.html" class="back-link"><i class="fas fa-arrow-left"></i> Kataloqa Qayıt</a>
+            
+            <div class="product-layout">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="mainProductImage" src="" alt="Product">
+                    </div>
+                    <div class="thumbnail-images" id="thumbnailImages">
+                        <!-- Thumbnails will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 class="product-title" id="productTitle">Məhsul Adı</h1>
+                    <div class="product-price" id="productPrice">0 AZN / gün</div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.8)</span>
+                    </div>
+
+                    <div class="product-description" id="productDescription">
+                        <!-- Description will be loaded -->
+                    </div>
+
+                    <div class="product-specs">
+                        <h3>Xüsusiyyətlər</h3>
+                        <ul id="productSpecs">
+                            <!-- Specs will be loaded -->
+                        </ul>
+                    </div>
+
+                    <div class="rental-calendar">
+                        <h3>Mövcudluq Təqvimi</h3>
+                        <div class="calendar-legend">
+                            <span class="available-day">Mövcuddur</span>
+                            <span class="booked-day">Rezerv edilib</span>
+                        </div>
+                        <div class="calendar" id="rentalCalendar">
+                            <!-- Calendar will be generated -->
+                        </div>
+                    </div>
+
+                    <a href="booking.html" class="btn btn-primary btn-block btn-large" id="rentNowBtn">
+                        <i class="fas fa-shopping-bag"></i> İndi Kirayə Et
+                    </a>
+
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Pulsuz Çatdırılma</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Keyfiyyət Zəmanəti</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Asan Geri Qaytarma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rental Rules -->
+            <div class="rental-rules">
+                <h2>Kirayə Qaydaları</h2>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Kirayə Müddəti</h4>
+                        <p>Minimum 1 gün, maksimum 7 gün</p>
+                    </div>
+                    <div class="rule-card">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h4>Təmizlik</h4>
+                        <p>Geyim təmiz halda qaytarılmalıdır</p>
+                    </div>
+                    <div class="rule-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>Zədələnmə</h4>
+                        <p>Hər hansı zədə kompensasiya tələb edir</p>
+                    </div>
+                    <div class="rule-card">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Depozit</h4>
+                        <p>Geyim dəyərinin 50%-i depozit olaraq tutulur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-gem"></i>
+                        <span>RENT MEDUSA</span>
+                    </div>
+                    <p>Bakının ən prestijli qadın geyimi kirayə platforması</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="catalog.html">Kataloq</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +994 XX XXX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> qulievramazan@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bakı, Azərbaycan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rent Medusa. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" id="chatHeader">
+            <div class="chat-header-info">
+                <i class="fas fa-robot"></i>
+                <span>AI Köməkçi</span>
+            </div>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot-message">
+                <div class="message-content">
+                    Salam! Bu geyim haqqında sualınız var? 👗✨
+                </div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Mesajınızı yazın...">
+            <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="auth-container">
+                <div class="auth-form" id="loginForm">
+                    <h2>Daxil Ol</h2>
+                    <form id="loginFormSubmit">
+                        <div class="form-group">
+                            <input type="email" id="loginEmail" placeholder="E-poçt" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="loginPassword" placeholder="Şifrə" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Daxil Ol</button>
+                    </form>
+                    <p class="auth-switch">Hesabınız yoxdur? <a href="#" id="showRegister">Qeydiyyatdan keçin</a></p>
+                </div>
+                <div class="auth-form hidden" id="registerForm">
+                    <h2>Qeydiyyat</h2>
+                    <form id="registerFormSubmit">
+                        <div class="form-group">
+                            <input type="text" id="regName" placeholder="Ad və Soyad" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="regEmail" placeholder="E-poçt" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="regPhone" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="regPassword" placeholder="Şifrə" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Qeydiyyatdan Keç</button>
+                    </form>
+                    <p class="auth-switch">Artıq hesabınız var? <a href="#" id="showLogin">Daxil olun</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

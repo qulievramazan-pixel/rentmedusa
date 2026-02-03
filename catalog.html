@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kataloq - Rent Medusa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>RENT MEDUSA</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">Ana Səhifə</a>
+                    <a href="catalog.html" class="active">Kataloq</a>
+                    <a href="about.html">Haqqımızda</a>
+                    <a href="contact.html">Əlaqə</a>
+                    <div class="auth-buttons">
+                        <button class="btn-auth" id="loginBtn">Daxil ol</button>
+                        <button class="btn-auth btn-register" id="registerBtn">Qeydiyyat</button>
+                    </div>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Lüks Geyim Kolleksiyası</h1>
+        <p>Eksklyuziv qadın geyimləri</p>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section">
+        <div class="container">
+            <div class="catalog-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>Kateqoriya</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="all" checked>
+                                <span>Hamısı</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="evening">
+                                <span>Axşam Geyimləri</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="cocktail">
+                                <span>Kokteyl Geyimləri</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="wedding">
+                                <span>Toy Geyimləri</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="prom">
+                                <span>Balo Geyimləri</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Qiymət (günlük)</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="all" checked>
+                                <span>Hamısı</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="0-100">
+                                <span>0-100 AZN</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="100-200">
+                                <span>100-200 AZN</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="200-500">
+                                <span>200-500 AZN</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="500+">
+                                <span>500+ AZN</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Mövcudluq</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="availability" value="available" checked>
+                                <span>Mövcuddur</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-block" id="clearFilters">Filterləri Təmizlə</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="catalog-content">
+                    <div class="catalog-header">
+                        <p class="results-count" id="resultsCount">Məhsul tapıldı: 0</p>
+                        <div class="sort-options">
+                            <select id="sortSelect">
+                                <option value="newest">Ən Yeni</option>
+                                <option value="price-low">Qiymət: Aşağıdan Yuxarı</option>
+                                <option value="price-high">Qiymət: Yuxarıdan Aşağı</option>
+                                <option value="popular">Populyar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="catalogProducts">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-gem"></i>
+                        <span>RENT MEDUSA</span>
+                    </div>
+                    <p>Bakının ən prestijli qadın geyimi kirayə platforması</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="catalog.html">Kataloq</a></li>
+                        <li><a href="about.html">Haqqımızda</a></li>
+                        <li><a href="contact.html">Əlaqə</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +994 XX XXX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> qulievramazan@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bakı, Azərbaycan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rent Medusa. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" id="chatHeader">
+            <div class="chat-header-info">
+                <i class="fas fa-robot"></i>
+                <span>AI Köməkçi</span>
+            </div>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot-message">
+                <div class="message-content">
+                    Salam! Sizə necə kömək edə bilərəm? 👗✨
+                </div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Mesajınızı yazın...">
+            <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="auth-container">
+                <div class="auth-form" id="loginForm">
+                    <h2>Daxil Ol</h2>
+                    <form id="loginFormSubmit">
+                        <div class="form-group">
+                            <input type="email" id="loginEmail" placeholder="E-poçt" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="loginPassword" placeholder="Şifrə" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Daxil Ol</button>
+                    </form>
+                    <p class="auth-switch">Hesabınız yoxdur? <a href="#" id="showRegister">Qeydiyyatdan keçin</a></p>
+                </div>
+                <div class="auth-form hidden" id="registerForm">
+                    <h2>Qeydiyyat</h2>
+                    <form id="registerFormSubmit">
+                        <div class="form-group">
+                            <input type="text" id="regName" placeholder="Ad və Soyad" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="regEmail" placeholder="E-poçt" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="regPhone" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="regPassword" placeholder="Şifrə" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Qeydiyyatdan Keç</button>
+                    </form>
+                    <p class="auth-switch">Artıq hesabınız var? <a href="#" id="showLogin">Daxil olun</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
